@@ -1,0 +1,104 @@
+// SQLite schema for testing
+// 使用方法: prisma generate --schema=./prisma/schema.sqlite.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./test.db"
+}
+
+// 用户表
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+// 机会表
+model Opportunity {
+  id                    Int       @id @default(autoincrement())
+  polymarketId         String    @unique
+  title                String
+  possibleResults      String    @default("[\"是\",\"否\"]") // 可选结果列表（JSON格式），默认是"是"、"否"
+  lastRunTime          DateTime?
+  confidence           Float?     // Prisma会自动映射到SQLite的REAL类型
+  lastSelectedOption   String?    // 最后一次运行 AI 选择的选项
+  runStatus            String    @default("idle") // idle, running, completed, failed
+  lastRunNewsCount     Int?
+  lastRunDataSource    String?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+  
+  runs                 OpportunityRun[]
+
+  @@map("opportunities")
+}
+
+// 机会运行列表
+model OpportunityRun {
+  id              Int       @id @default(autoincrement())
+  opportunityId   Int
+  runTime         DateTime  @default(now())
+  confidence      Float?
+  selectedOption  String?   // AI 选择的选项
+  runStatus       String    @default("running") // running, completed, failed
+  newsCount       Int?
+  dataSource      String?
+  report          String?   // SQLite原生支持Text类型
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  opportunity     Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  agentRuns       OpportunityAgentRun[]
+
+  @@index([opportunityId])
+  @@index([runTime])
+  @@map("opportunity_runs")
+}
+
+// 机会agent运行详情
+model OpportunityAgentRun {
+  id              Int       @id @default(autoincrement())
+  runId           Int
+  source          String    // 信息源
+  runStatus       String    @default("running") // running, completed, failed
+  newsCount       Int?
+  dataSource      String?
+  report          String?   // SQLite原生支持Text类型
+  streamlitUrl    String?   // streamlit运行地址
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  run             OpportunityRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  logs            AgentRunLog[]
+
+  @@index([runId])
+  @@map("opportunity_agent_runs")
+}
+
+// Agent 运行日志表
+model AgentRunLog {
+  id              Int       @id @default(autoincrement())
+  agentRunId      Int       // 关联到 OpportunityAgentRun
+  logLevel        String    @default("info") // info, warning, error, debug
+  message         String                    // 日志消息内容
+  shouldDisplay   Boolean   @default(false)   // 是否需要在运行详情中显示（满足 {agentName}.agent 格式）
+  timestamp       DateTime  @default(now()) // 日志时间戳
+  createdAt       DateTime  @default(now())
+  
+  agentRun        OpportunityAgentRun @relation(fields: [agentRunId], references: [id], onDelete: Cascade)
+
+  @@index([agentRunId])
+  @@index([timestamp])
+  @@index([logLevel])
+  @@index([shouldDisplay])
+  @@map("agent_run_logs")
+}
+

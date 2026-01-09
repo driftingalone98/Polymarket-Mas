@@ -1,0 +1,141 @@
+# Dependencies
+node_modules/
+dist/
+.pnp
+.pnp.js
+
+# Environment variables
+.env
+*/.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 大型数据集压缩包
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# 临时图片和媒体文件
+temp_image/
+*/temp_image/
+browser_data/
+*/browser_data/
+.idea/
+.DS_Store
+*/.DS_Store
+*.pb
+*.h5
+*.hdf5
+saved_model/
+huggingface_hub/
+transformers_cache/
+
+poly-mas/SentimentAnalysisModel/WeiboSentiment_Finetuned/GPT2-Lora/models/
+poly-mas/SentimentAnalysisModel/WeiboSentiment_Finetuned/GPT2-AdapterTuning/models/
+poly-mas/SentimentAnalysisModel/WeiboSentiment_Finetuned/BertChinese-Lora/models/
+poly-mas/SentimentAnalysisModel/WeiboSentiment_LLM/models/
+poly-mas/SentimentAnalysisModel/WeiboSentiment_Finetuned/BertChinese-Lora/model/
+poly-mas/SentimentAnalysisModel/WeiboMultilingualSentiment/model/
+poly-mas/SentimentAnalysisModel/WeiboSentiment_MachineLearning/model/chinese_wwm_pytorch/
+poly-mas/SentimentAnalysisModel/WeiboSentiment_SmallQwen/models/
+poly-mas/SentimentAnalysisModel/BertTopicDetection_Finetuned/model/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+data/
+*/data/
+dataset/
+*/dataset/
+datasets/raw/
+datasets/processed/
+
+# Database files
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+test.db
+
+# Build outputs
+.next/
+out/
+build/
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Reports and generated files
+final_reports/
+fred_engine_streamlit_reports/
+nty_engine_streamlit_reports/
+query_engine_streamlit_reports/
+opportunity_engine_streamlit_reports/
+poly-mas/final_reports/
+poly-mas/fred_engine_streamlit_reports/
+poly-mas/nty_engine_streamlit_reports/
+poly-mas/query_engine_streamlit_reports/
+poly-mas/opportunity_engine_streamlit_reports/
+poly-mas/reports/
+
+# Python
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+*.bak
+*.swp
+*.swo
+
+# Archives
+*.zip
+*.tar.gz
+*.rar
+
+# Documentation (if generated)
+docs/_build/
+docs/.doctrees/

@@ -1,0 +1,70 @@
+{
+  "name": "polymarket-demo",
+  "version": "1.0.0",
+  "description": "Polymarket机会预测后台服务",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "dev:no-watch": "ts-node --transpile-only src/index.ts",
+    "migration:generate": "prisma migrate dev --name",
+    "migration:deploy": "prisma migrate deploy",
+    "prisma:generate": "prisma generate",
+    "prisma:studio": "prisma studio",
+    "prisma:generate:sqlite": "prisma generate --schema=./prisma/schema.sqlite.prisma",
+    "migration:sqlite": "prisma migrate dev --schema=./prisma/schema.sqlite.prisma --name",
+    "prisma:studio:sqlite": "prisma studio --schema=./prisma/schema.sqlite.prisma",
+    "init-db": "ts-node src/scripts/init-db.ts",
+    "create-db": "ts-node --transpile-only scripts/create-database.ts",
+    "test:select-option": "ts-node --transpile-only src/scripts/test-select-option.ts",
+    "test:merge-reports": "ts-node --transpile-only src/scripts/test-merge-reports.ts"
+  },
+  "keywords": [
+    "polymarket",
+    "prediction",
+    "market",
+    "typescript",
+    "express",
+    "prisma",
+    "socket.io",
+    "ai",
+    "agent"
+  ],
+  "author": "Polymarket Demo Contributors",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/polymarket-demo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/polymarket-demo/issues"
+  },
+  "homepage": "https://github.com/your-username/polymarket-demo#readme",
+  "dependencies": {
+    "@prisma/client": "^6.19.1",
+    "@types/socket.io": "^3.0.2",
+    "axios": "^1.6.2",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "node-cron": "^3.0.3",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.3",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.5",
+    "@types/node": "^20.10.5",
+    "@types/node-cron": "^3.0.11",
+    "@types/pg": "^8.10.9",
+    "prisma": "^6.19.1",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.3.3"
+  }
+}
